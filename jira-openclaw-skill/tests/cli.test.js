@@ -8,18 +8,21 @@ test("parseArgv handles key-value args", () => {
   assert.equal(parsed.issueKey, "DEMO-1");
 });
 
-test("toSkillInputFromCli maps action and params", () => {
+test("toSkillInputFromCli maps space routing and JSON fields", () => {
   const input = toSkillInputFromCli({
-    action: "searchIssues",
-    jql: "project = DEMO",
-    maxResults: "5",
-    baseUrl: "https://example.atlassian.net",
-    email: "a@example.com",
-    apiToken: "abc"
+    action: "createIssue",
+    space: "life",
+    summary: "Track monthly budget",
+    epicKey: "LIFE-100",
+    fields: "{\"customfield_10011\":\"value\"}",
+    spacesJson:
+      "{\"life\":{\"base_url\":\"https://life.atlassian.net\",\"email\":\"a@example.com\",\"token\":\"abc\",\"default_project\":\"LIFE\"}}"
   });
 
-  assert.equal(input.action, "searchIssues");
-  assert.equal(input.params.jql, "project = DEMO");
-  assert.equal(input.params.maxResults, 5);
-  assert.equal(input.config.baseUrl, "https://example.atlassian.net");
+  assert.equal(input.action, "createIssue");
+  assert.equal(input.params.space, "life");
+  assert.equal(input.params.summary, "Track monthly budget");
+  assert.equal(input.params.epicKey, "LIFE-100");
+  assert.equal(input.params.fields.customfield_10011, "value");
+  assert.equal(input.config.spaces.life.default_project, "LIFE");
 });

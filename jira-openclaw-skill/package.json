@@ -1,13 +1,14 @@
 ﻿{
   "name": "openclaw-jira-skill",
-  "version": "0.1.0",
-  "description": "OpenClaw skill wrapper for Jira Cloud API integrations",
+  "version": "0.2.0",
+  "description": "OpenClaw skill wrapper for Jira Cloud API integrations with per-space routing",
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
     "test": "node --test ./tests/*.test.js",
-    "example:search": "node index.js --action searchIssues --jql \"project = DEMO ORDER BY created DESC\"",
-    "example:get": "node index.js --action getIssue --issueKey DEMO-1"
+    "example:create-epic": "node index.js --action createEpic --space life --name \"Financial Goals 2026\" --description \"Goals for finances in 2026\"",
+    "example:create-issue": "node index.js --action createIssue --space life --epicKey LIFE-1 --summary \"Track monthly budget\"",
+    "example:transition": "node index.js --action transitionIssue --space life --issueKey LIFE-1 --transitionName \"In Progress\""
   },
   "keywords": [
     "openclaw",

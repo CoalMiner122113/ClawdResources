@@ -1,23 +1,36 @@
 ﻿{
   "name": "jira-openclaw-skill",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "entry": "index.js",
   "skill_file": "SKILL.md",
   "runtime": "node",
   "capabilities": [
     "jira.searchIssues",
     "jira.getIssue",
+    "jira.createEpic",
+    "jira.createIssue",
     "jira.addComment",
     "jira.transitionIssue"
   ],
+  "routing": {
+    "mode": "space",
+    "spaces": [
+      "life",
+      "code"
+    ]
+  },
   "config": {
     "required": [
-      "baseUrl",
-      "email",
-      "apiToken"
+      "spaces.<space>.base_url",
+      "spaces.<space>.email",
+      "spaces.<space>.token"
     ],
     "optional": [
-      "timeoutMs"
+      "defaultSpace",
+      "spaces.<space>.default_project",
+      "spaces.<space>.epic_name_field",
+      "spaces.<space>.epic_link_field",
+      "spaces.<space>.timeout_ms"
     ]
   }
 }
