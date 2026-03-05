@@ -1,0 +1,23 @@
+﻿{
+  "name": "openclaw-jira-skill",
+  "version": "0.1.0",
+  "description": "OpenClaw skill wrapper for Jira Cloud API integrations",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test ./tests/*.test.js",
+    "example:search": "node index.js --action searchIssues --jql \"project = DEMO ORDER BY created DESC\"",
+    "example:get": "node index.js --action getIssue --issueKey DEMO-1"
+  },
+  "keywords": [
+    "openclaw",
+    "jira",
+    "plugin",
+    "skill"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

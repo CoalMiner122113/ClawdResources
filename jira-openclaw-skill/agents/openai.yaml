@@ -1,0 +1,5 @@
+﻿version: 1
+interface:
+  display_name: Jira OpenClaw
+  short_description: Jira API wrapper skill for issue search, retrieval, commenting, and transitions.
+  default_prompt: Use Jira OpenClaw to run Jira Cloud issue actions with structured request and response handling.

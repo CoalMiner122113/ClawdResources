@@ -1,0 +1,23 @@
+﻿{
+  "name": "jira-openclaw-skill",
+  "version": "0.1.0",
+  "entry": "index.js",
+  "skill_file": "SKILL.md",
+  "runtime": "node",
+  "capabilities": [
+    "jira.searchIssues",
+    "jira.getIssue",
+    "jira.addComment",
+    "jira.transitionIssue"
+  ],
+  "config": {
+    "required": [
+      "baseUrl",
+      "email",
+      "apiToken"
+    ],
+    "optional": [
+      "timeoutMs"
+    ]
+  }
+}
